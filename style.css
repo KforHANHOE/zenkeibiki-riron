@@ -1,0 +1,250 @@
+:root {
+  --primary: #1f4e79;
+  --secondary: #2e75b6;
+  --accent: #c00000;
+  --bg: #f7f9fc;
+  --card: #ffffff;
+  --text: #333333;
+  --border: #d9dee7;
+  --correct: #2e7d32;
+  --incorrect: #c62828;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: "Segoe UI", Meiryo, "Hiragino Kaku Gothic ProN", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+  padding: 20px;
+}
+
+.container {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+header {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+h1 {
+  color: var(--primary);
+  font-size: 2rem;
+  margin-bottom: 8px;
+}
+
+.subtitle {
+  color: #666;
+  font-size: 1rem;
+}
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 24px;
+  margin-bottom: 24px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+
+.hidden {
+  display: none !important;
+}
+
+.input-row {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 12px;
+  flex-wrap: wrap;
+}
+
+input[type="text"],
+input[type="password"],
+textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  font-size: 1rem;
+  font-family: inherit;
+}
+
+.input-row input {
+  flex: 1;
+  min-width: 150px;
+}
+
+textarea {
+  min-height: 100px;
+  resize: vertical;
+}
+
+.btn {
+  background: var(--primary);
+  color: #fff;
+  border: none;
+  padding: 12px 24px;
+  border-radius: 6px;
+  font-size: 1rem;
+  cursor: pointer;
+  margin-top: 10px;
+  transition: background 0.2s;
+}
+
+.btn:hover {
+  background: var(--secondary);
+}
+
+.btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.choice-btn {
+  background: #fff;
+  border: 2px solid var(--border);
+  color: var(--text);
+  padding: 16px 24px;
+  border-radius: 8px;
+  font-size: 1.1rem;
+  cursor: pointer;
+  width: 100%;
+  margin-bottom: 10px;
+  transition: all 0.2s;
+}
+
+.choice-btn:hover {
+  border-color: var(--primary);
+  background: #eef3f8;
+}
+
+.choice-btn.selected {
+  border-color: var(--primary);
+  background: var(--primary);
+  color: #fff;
+}
+
+.question-meta {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+}
+
+.badge {
+  display: inline-block;
+  background: #eef3f8;
+  color: var(--primary);
+  padding: 4px 10px;
+  border-radius: 4px;
+  font-size: 0.85rem;
+  border: 1px solid var(--border);
+}
+
+.statement {
+  font-size: 1.15rem;
+  background: #f4f6f9;
+  border-left: 4px solid var(--primary);
+  padding: 16px 20px;
+  margin-bottom: 20px;
+  border-radius: 0 8px 8px 0;
+}
+
+#correction-box {
+  margin-top: 16px;
+  padding: 16px;
+  background: #fffbf0;
+  border: 1px solid #ffeaa7;
+  border-radius: 8px;
+}
+
+/* 表示時の強調スタイル */
+#correction-box:not(.hidden) {
+  border: 2px solid var(--incorrect);
+  background: #fdecea;
+  animation: slideDown 0.3s ease;
+}
+
+@keyframes slideDown {
+  from { opacity: 0; transform: translateY(-10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+#correction-box label {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: bold;
+  color: #c62828;
+}
+
+#user-correction {
+  border-color: var(--incorrect);
+}
+
+#correction-box label {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: bold;
+  color: #856404;
+}
+
+#loading {
+  text-align: center;
+  padding: 20px;
+  color: #666;
+  font-style: italic;
+}
+
+.result-badge {
+  display: inline-block;
+  padding: 8px 16px;
+  border-radius: 20px;
+  font-weight: bold;
+  font-size: 1.1rem;
+  margin-bottom: 16px;
+}
+
+.result-badge.correct {
+  background: #e8f5e9;
+  color: var(--correct);
+  border: 1px solid var(--correct);
+}
+
+.result-badge.incorrect {
+  background: #fdecea;
+  color: var(--incorrect);
+  border: 1px solid var(--incorrect);
+}
+
+.correction-box {
+  margin-top: 16px;
+  padding: 16px;
+  background: #f4f6f9;
+  border-radius: 8px;
+  border-left: 4px solid var(--secondary);
+}
+
+.correction-box strong {
+  display: block;
+  margin-bottom: 8px;
+  color: var(--primary);
+}
+
+.hint {
+  font-size: 0.9rem;
+  color: #666;
+  margin-top: 8px;
+}
+
+@media (max-width: 600px) {
+  body { padding: 12px; }
+  .card { padding: 16px; }
+  .input-row { flex-direction: column; }
+}
