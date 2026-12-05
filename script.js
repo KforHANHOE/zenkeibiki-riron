@@ -49,6 +49,7 @@ const nextQuestionBtn = document.getElementById('next-question');
 const btnModeSelf = document.getElementById('btn-mode-self');
 const btnModeRandom = document.getElementById('btn-mode-random');
 const btnModeGenre = document.getElementById('btn-mode-genre');
+const btnModePast = document.getElementById('btn-mode-past');
 const btnStartQuiz = document.getElementById('btn-start-quiz');
 const btnBackToMode = document.getElementById('btn-back-to-mode');
 const genreListEl = document.getElementById('genre-list');
@@ -79,6 +80,7 @@ async function init() {
     genreListEl.classList.remove('hidden');
     renderGenreButtons();
   });
+  btnModePast.addEventListener('click', () => prepareStartConfirm('past'));
   btnStartQuiz.addEventListener('click', () => startQuizFromConfirm());
   btnBackToMode.addEventListener('click', () => {
     startConfirmEl.classList.add('hidden');
@@ -149,11 +151,15 @@ function prepareStartConfirm(m) {
 
   if (m === 'self') {
     currentQuestions = [...questions];
-    document.getElementById('start-mode-name').textContent = '自己採点モード（全100問順番）';
+    document.getElementById('start-mode-name').textContent = '自己採点モード（全150問順番）';
     document.getElementById('start-problem-count').textContent = `問題数：${currentQuestions.length}問`;
   } else if (m === 'random10') {
     currentQuestions = shuffle([...questions]).slice(0, 10);
     document.getElementById('start-mode-name').textContent = 'ランダム10問モード';
+    document.getElementById('start-problem-count').textContent = `問題数：${currentQuestions.length}問`;
+  } else if (m === 'past') {
+    currentQuestions = shuffle([...questions]);
+    document.getElementById('start-mode-name').textContent = '過去問モード（全150問ランダム順）';
     document.getElementById('start-problem-count').textContent = `問題数：${currentQuestions.length}問`;
   }
 
@@ -163,9 +169,8 @@ function prepareStartConfirm(m) {
 }
 
 function startQuizFromConfirm() {
-  const title = mode === 'self' ? '自己採点モード（全100問順番）' : 'ランダム10問モード';
-  const m = mode;
-  enterQuiz(title, m);
+  const title = mode === 'self' ? '自己採点モード（全150問順番）' : mode === 'random10' ? 'ランダム10問モード' : mode === 'past' ? '過去問モード（全150問ランダム順）' : 'ジャンル別反復学習';
+  enterQuiz(title, mode);
 }
 
 function prepareGenreStartConfirm(category) {
@@ -197,7 +202,7 @@ function enterQuiz(title, m) {
   resultEl.classList.add('hidden');
 
   qModeTitleEl.textContent = title;
-  qModeBadgeEl.textContent = m === 'random10' ? '10問中' : m === 'genre' ? '反復学習' : '全30問';
+  qModeBadgeEl.textContent = m === 'random10' ? '10問中' : m === 'genre' ? '反復学習' : m === 'past' ? '過去問' : '全150問';
   qProgressEl.textContent = m === 'random10' ? `1 / ${currentQuestions.length}` : `${questionIndex + 1} / ${currentQuestions.length}`;
 
   showQuestion();
@@ -251,6 +256,8 @@ function showQuestion() {
   if (mode === 'random10') {
     qProgressEl.textContent = `${questionIndex + 1} / ${currentQuestions.length}`;
   } else if (mode === 'genre') {
+    qProgressEl.textContent = `${questionIndex + 1} / ${currentQuestions.length}`;
+  } else if (mode === 'past') {
     qProgressEl.textContent = `${questionIndex + 1} / ${currentQuestions.length}`;
   } else {
     qProgressEl.textContent = `${questionIndex + 1} / ${questions.length}`;
